@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.eclipse.lyo.example</groupId>
+    <artifactId>serviceprovider-rdf-serializer</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>ServiceProvider RDF Serializer Example</name>
+    <description>示例程序：使用 AbstractOslcRdfXmlProvider 序列化 ServiceProvider 对象</description>
+
+    <properties>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <lyo.version>7.0.0-SNAPSHOT</lyo.version>
+    </properties>
+
+    <dependencies>
+        <!-- Eclipse Lyo Core Model -->
+        <dependency>
+            <groupId>org.eclipse.lyo.oslc4j.core</groupId>
+            <artifactId>lyo-core-model</artifactId>
+            <version>${lyo.version}</version>
+        </dependency>
+
+        <!-- Eclipse Lyo OSLC4J Core -->
+        <dependency>
+            <groupId>org.eclipse.lyo.oslc4j.core</groupId>
+            <artifactId>oslc4j-core</artifactId>
+            <version>${lyo.version}</version>
+        </dependency>
+
+        <!-- Eclipse Lyo Jena Provider -->
+        <dependency>
+            <groupId>org.eclipse.lyo.oslc4j.core</groupId>
+            <artifactId>oslc4j-jena-provider</artifactId>
+            <version>${lyo.version}</version>
+        </dependency>
+
+        <!-- Jakarta JAX-RS API (for MediaType) -->
+        <dependency>
+            <groupId>jakarta.ws.rs</groupId>
+            <artifactId>jakarta.ws.rs-api</artifactId>
+            <version>3.1.0</version>
+        </dependency>
+
+        <!-- SLF4J API for logging -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>1.7.36</version>
+        </dependency>
+
+        <!-- SLF4J Simple implementation for logging -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>1.7.36</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>11</source>
+                    <target>11</target>
+                    <encoding>UTF-8</encoding>
+                </configuration>
+            </plugin>
+
+            <!-- Maven Exec Plugin for running the main class -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <configuration>
+                    <mainClass>org.eclipse.lyo.example.SimpleServiceProviderSerializer</mainClass>
+                </configuration>
+                <executions>
+                    <!-- 默认执行：序列化演示 -->
+                    <execution>
+                        <id>serialize-demo</id>
+                        <configuration>
+                            <mainClass>org.eclipse.lyo.example.SimpleServiceProviderSerializer</mainClass>
+                        </configuration>
+                    </execution>
+                    <!-- RDF文件读取演示 -->
+                    <execution>
+                        <id>read-demo</id>
+                        <configuration>
+                            <mainClass>org.eclipse.lyo.example.RdfFileReaderDemo</mainClass>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

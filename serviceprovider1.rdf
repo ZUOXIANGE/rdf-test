@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc="http://open-services.net/ns/core#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <oslc:ServiceProvider rdf:about="http://localhost:7270/oslc/service_provider/asfdasdfa454554">
+    <oslc:service rdf:resource="https://github.com/oslc-op/sysml-oslc-server" />
+    <oslc:service rdf:nodeID="autos16" />
+    <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-08-11T10:21:00.744152Z</dcterms:created>
+    <dcterms:description rdf:parseType="Literal">Service Provider for asfdasdfa454554</dcterms:description>
+  </oslc:ServiceProvider>
+  <oslc:Service rdf:about="https://github.com/oslc-op/sysml-oslc-server">
+    <oslc:creationDialog rdf:nodeID="autos13" />
+    <oslc:creationFactory rdf:nodeID="autos14" />
+    <oslc:selectionDialog rdf:nodeID="autos15" />
+  </oslc:Service>
+  <oslc:Dialog rdf:nodeID="autos13">
+    <oslc:dialog rdf:resource="https://github.com/oslc-op" />
+    <dcterms:title rdf:parseType="Literal">创建11</dcterms:title>
+  </oslc:Dialog>
+  <oslc:CreationFactory rdf:nodeID="autos14">
+    <oslc:creation rdf:resource="https://github.com/oslc-op" />
+    <dcterms:title rdf:parseType="Literal">创建22</dcterms:title>
+  </oslc:CreationFactory>
+  <oslc:Dialog rdf:nodeID="autos15">
+    <oslc:dialog rdf:resource="https://github.com/oslc-op" />
+    <dcterms:title rdf:parseType="Literal">选择</dcterms:title>
+  </oslc:Dialog>
+  <oslc:Service rdf:nodeID="autos16">
+    <rdf:type rdf:resource="http://open-services.net/ns/core#Service" />
+  </oslc:Service>
+</rdf:RDF>
