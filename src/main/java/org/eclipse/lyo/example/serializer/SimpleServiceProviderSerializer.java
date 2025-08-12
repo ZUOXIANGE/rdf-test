@@ -1,4 +1,4 @@
-package org.eclipse.lyo.example;
+package org.eclipse.lyo.example.serializer;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -66,7 +66,7 @@ public class SimpleServiceProviderSerializer {
             // 从文件读取并反序列化
             System.out.println("\n从文件读取并反序列化ServiceProvider对象...");
 
-            var readFile = "serviceprovider1.rdf";
+            var readFile = "examples/sample-serviceprovider.rdf";
             ServiceProvider deserializedProvider = deserializeFromRdfFile(readFile);
 
             if (deserializedProvider != null) {

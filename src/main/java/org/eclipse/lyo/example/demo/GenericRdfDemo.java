@@ -1,4 +1,4 @@
-package org.eclipse.lyo.example;
+package org.eclipse.lyo.example.demo;
 
 import java.net.URI;
 import java.util.Date;
@@ -7,6 +7,7 @@ import org.eclipse.lyo.oslc4j.core.model.ServiceProvider;
 import org.eclipse.lyo.oslc.domains.rm.Requirement;
 import org.eclipse.lyo.oslc.domains.qm.TestCase;
 import org.eclipse.lyo.oslc4j.core.model.Link;
+import org.eclipse.lyo.example.serializer.GenericRdfSerializer;
 
 /**
  * 演示泛型RDF序列化工具类的使用

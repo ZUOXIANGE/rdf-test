@@ -29,7 +29,7 @@ echo "正在运行程序..."
 echo "========================================"
 
 # 运行程序
-java -cp "target/classes:target/dependency/*" org.eclipse.lyo.example.SimpleServiceProviderSerializer
+java -cp "target/classes:target/dependency/*" org.eclipse.lyo.example.serializer.SimpleServiceProviderSerializer
 
 echo ""
 echo "========================================"

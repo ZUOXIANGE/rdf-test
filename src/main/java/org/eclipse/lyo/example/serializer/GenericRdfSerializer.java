@@ -1,4 +1,4 @@
-package org.eclipse.lyo.example;
+package org.eclipse.lyo.example.serializer;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;

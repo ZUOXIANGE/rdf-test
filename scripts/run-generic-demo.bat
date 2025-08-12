@@ -5,7 +5,7 @@ echo ===================================
 echo.
 
 echo Compiling project...
-call mvn clean compile -q
+call mvn clean compile dependency:copy-dependencies -q
 if %ERRORLEVEL% neq 0 (
     echo Compilation failed!
     pause
@@ -14,7 +14,7 @@ if %ERRORLEVEL% neq 0 (
 
 echo Running generic demo...
 echo.
-java -cp "target/classes;target/dependency/*" org.eclipse.lyo.example.GenericRdfDemo
+java -cp "target/classes;target/dependency/*" org.eclipse.lyo.example.demo.GenericRdfDemo
 
 echo.
 echo Demo completed!

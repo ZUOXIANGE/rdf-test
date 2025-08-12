@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+    xmlns:dcterms="http://purl.org/dc/terms/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:oslc_data="http://open-services.net/ns/servicemanagement/1.0/"
+    xmlns:oslc="http://open-services.net/ns/core#"
+    xmlns:oslc_rm="http://open-services.net/ns/rm#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+  <oslc_rm:Requirement rdf:about="http://example.com/requirements/generic-demo">
+    <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-08-12T04:27:45.366Z</dcterms:created>
+    <dcterms:title rdf:parseType="Literal">泛型演示需求</dcterms:title>
+    <dcterms:identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">REQ-GENERIC-001</dcterms:identifier>
+    <dcterms:description rdf:parseType="Literal">使用泛型工具类创建的需求</dcterms:description>
+  </oslc_rm:Requirement>
+</rdf:RDF>

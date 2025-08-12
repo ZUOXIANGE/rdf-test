@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+    xmlns:siemens_cm="http://www.plm.automation.siemens.com/ldf/cm#"
+    xmlns:dcterms="http://purl.org/dc/terms/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:oslc="http://open-services.net/ns/core#"
+    xmlns:j.0="http://polarion.plm.automation.siemens.com/oslc#"
+    xmlns:siemens_esm="http://www.plm.automation.siemens.com/ldf/esm#"
+    xmlns:oslc_cm="http://open-services.net/ns/cm#"
+    xmlns:oslc_rm="http://open-services.net/ns/rm#"
+    xmlns:ldf="http://www.plm.automation.siemens.com/ldf#"
+    xmlns:ns0="http://open-services.net/ns/rm#" >
+    <ns0:Requirement rdf:about="https://192.168.10.214/polarion/oslc/services/projects/TestABC/workitems/TABC-514">
+        <dcterms:title>Requirement</dcterms:title>
+        <oslc_cm:closed>false</oslc_cm:closed>
+        <j.0:severity>Should Have</j.0:severity>
+        <oslc_cm:status>Accepted</oslc_cm:status>
+        <dcterms:identifier>TABC-514</dcterms:identifier>
+        <oslc:shortTitle>TABC-514</oslc:shortTitle>
+        <oslc_cm:reviewed>false</oslc_cm:reviewed>
+        <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-08-11T07:00:59.134Z</dcterms:created>
+        <oslc_cm:approved>false</oslc_cm:approved>
+        <oslc:serviceProvider rdf:resource="https://192.168.10.214/polarion/oslc/services/projects/TestABC"/>
+        <j.0:priority>Medium</j.0:priority>
+        <dcterms:type>Work Package</dcterms:type>
+        <oslc_cm:inprogress>false</oslc_cm:inprogress>
+        <oslc_cm:verified>false</oslc_cm:verified>
+        <oslc_cm:fixed>false</oslc_cm:fixed>
+        <j.0:status>Accepted</j.0:status>
+        <dcterms:description>package</dcterms:description>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-08-11T07:00:59.243Z</dcterms:modified>
+    </ns0:Requirement>
+  </rdf:RDF>

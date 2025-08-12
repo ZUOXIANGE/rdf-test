@@ -30,7 +30,7 @@ echo Running program...
 echo ========================================
 
 REM Run the program
-java -cp "target\classes;target\dependency\*" org.eclipse.lyo.example.SimpleServiceProviderSerializer
+java -cp "target\classes;target\dependency\*" org.eclipse.lyo.example.serializer.SimpleServiceProviderSerializer
 
 echo.
 echo ========================================

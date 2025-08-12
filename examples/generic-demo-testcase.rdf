@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+    xmlns:dcterms="http://purl.org/dc/terms/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:oslc_data="http://open-services.net/ns/servicemanagement/1.0/"
+    xmlns:oslc="http://open-services.net/ns/core#"
+    xmlns:oslc_qm="http://open-services.net/ns/qm#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+  <oslc_qm:TestCase rdf:about="http://example.com/testcases/generic-demo">
+    <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-08-12T04:27:45.519Z</dcterms:created>
+    <dcterms:title rdf:parseType="Literal">泛型演示测试用例</dcterms:title>
+    <dcterms:identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TC-GENERIC-001</dcterms:identifier>
+    <dcterms:description rdf:parseType="Literal">使用泛型工具类创建的测试用例</dcterms:description>
+  </oslc_qm:TestCase>
+</rdf:RDF>

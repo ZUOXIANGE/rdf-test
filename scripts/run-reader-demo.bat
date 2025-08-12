@@ -26,7 +26,7 @@ echo.
 echo Running RDF file reader demo...
 echo.
 
-java -cp "target\classes;target\dependency\*" org.eclipse.lyo.example.RdfFileReaderDemo %*
+java -cp "target\classes;target\dependency\*" org.eclipse.lyo.example.demo.RdfFileReaderDemo %*
 
 echo.
 echo Demo completed!
