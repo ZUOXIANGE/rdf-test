@@ -47,6 +47,53 @@ java -cp "target/classes:target/dependency/*" org.eclipse.lyo.example.RdfFileRea
 
 ## 项目文件
 
-- `SimpleServiceProviderSerializer.java` - RDF 序列化和反序列化核心类
-- `RdfFileReaderDemo.java` - RDF 文件读取演示程序
-- `sample-*.rdf` - 示例 RDF 文件（ServiceProvider、Requirement、TestCase）
+### 主要源文件
+- `SimpleServiceProviderSerializer.java` - RDF序列化和反序列化工具类
+- `GenericRdfSerializer.java` - 泛型RDF序列化工具类（推荐使用）
+- `RdfFileReaderDemo.java` - 命令行RDF文件读取演示
+- `GenericRdfDemo.java` - 泛型工具类使用演示
+
+### 示例RDF文件
+- `sample-serviceprovider.rdf` - ServiceProvider示例
+- `sample-requirement.rdf` - Requirement示例  
+- `sample-testcase.rdf` - TestCase示例
+
+## 泛型优化
+
+项目已使用泛型方法优化了相似度高的序列化/反序列化代码：
+
+### 优化前的问题
+- 每种对象类型都有重复的序列化/反序列化方法
+- 代码冗余，维护困难
+- 添加新类型需要重复编写相似代码
+
+### 优化后的优势
+- 使用泛型统一处理多种OSLC对象类型
+- 代码复用，减少重复
+- 类型安全，编译时检查
+- 易于扩展新的对象类型
+
+### 泛型工具类使用示例
+
+```java
+// 序列化任意OSLC对象
+String rdfXml = GenericRdfSerializer.serializeToRdfXml(object, ObjectClass.class);
+
+// 从文件读取任意OSLC对象
+ServiceProvider sp = GenericRdfSerializer.readFromFile("file.rdf", ServiceProvider.class);
+Requirement req = GenericRdfSerializer.readFromFile("file.rdf", Requirement.class);
+
+// 自动检测对象类型
+Object obj = GenericRdfSerializer.autoDetectAndRead("file.rdf");
+```
+
+### 运行泛型演示
+
+```bash
+# Windows
+.\run-generic-demo.bat
+
+# 手动运行
+mvn clean compile dependency:copy-dependencies
+java -cp "target/classes;target/dependency/*" org.eclipse.lyo.example.GenericRdfDemo
+```
