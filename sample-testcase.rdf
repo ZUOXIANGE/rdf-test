@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:dcterms="http://purl.org/dc/terms/"
+    xmlns:oslc="http://open-services.net/ns/core#"
+    xmlns:oslc_qm="http://open-services.net/ns/qm#">
+    
+    <oslc_qm:TestCase rdf:about="http://example.com/testcases/TC-001">
+        <dcterms:title>登录功能测试用例</dcterms:title>
+        <dcterms:description>验证用户使用正确的用户名和密码能够成功登录系统</dcterms:description>
+        <dcterms:identifier>TC-001</dcterms:identifier>
+        <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-01-16T09:15:00Z</dcterms:created>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-01-22T11:30:00Z</dcterms:modified>
+        <dcterms:creator rdf:resource="http://example.com/users/tester1"/>
+        <dcterms:contributor rdf:resource="http://example.com/users/tester2"/>
+    </oslc_qm:TestCase>
+    
+</rdf:RDF>

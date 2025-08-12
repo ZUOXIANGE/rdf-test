@@ -9,8 +9,13 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+
+// Domain objects
+import org.eclipse.lyo.oslc.domains.rm.Requirement;
+import org.eclipse.lyo.oslc.domains.qm.TestCase;
 
 import org.eclipse.lyo.oslc4j.core.model.CreationFactory;
 import org.eclipse.lyo.oslc4j.core.model.Dialog;
@@ -321,6 +326,16 @@ public class SimpleServiceProviderSerializer {
      */
     public static ServiceProvider deserializeFromRdfXml(InputStream inputStream) throws IOException {
         try {
+            // 将inputStream内容读取为字符串并打印
+            String content = new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
+            System.out.println("输入流内容:");
+            System.out.println("===========================");
+            System.out.println(content);
+            System.out.println("===========================");
+            
+            // 使用读取的内容创建新的ByteArrayInputStream
+            InputStream newInputStream = new ByteArrayInputStream(content.getBytes("UTF-8"));
+
             // 创建OslcRdfXmlProvider实例
             OslcRdfXmlProvider provider = new OslcRdfXmlProvider();
 
@@ -332,7 +347,7 @@ public class SimpleServiceProviderSerializer {
                     null,                                               // 注解
                     jakarta.ws.rs.core.MediaType.APPLICATION_XML_TYPE, // 媒体类型
                     null,                                               // HTTP头
-                    inputStream                                         // 输入流
+                    newInputStream                                      // 输入流
             );
 
             return serviceProvider;
@@ -373,6 +388,130 @@ public class SimpleServiceProviderSerializer {
 
         } catch (Exception e) {
             System.err.println("读取文件失败: " + e.getMessage());
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    /**
+     * 从RDF/XML输入流反序列化为Requirement对象
+     */
+    public static Requirement deserializeRequirementFromRdfXml(InputStream inputStream) throws IOException {
+        try {
+            // 创建OslcRdfXmlProvider实例
+            OslcRdfXmlProvider provider = new OslcRdfXmlProvider();
+
+            // 使用provider的readFrom方法进行反序列化
+            @SuppressWarnings("unchecked")
+            Requirement requirement = (Requirement) provider.readFrom(
+                    (Class<Object>) (Class<?>) Requirement.class,       // 目标类型
+                    Requirement.class,                                  // 泛型类型
+                    null,                                               // 注解
+                    jakarta.ws.rs.core.MediaType.APPLICATION_XML_TYPE, // 媒体类型
+                    null,                                               // HTTP头
+                    inputStream                                         // 输入流
+            );
+
+            return requirement;
+
+        } catch (Exception e) {
+            System.err.println("Requirement RDF反序列化失败: " + e.getMessage());
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    /**
+     * 从RDF文件读取并反序列化为Requirement对象
+     */
+    public static Requirement readRequirementFromFile(String filePath) {
+        try {
+            System.out.println("正在从文件读取Requirement: " + filePath);
+
+            // 检查文件是否存在
+            File file = new File(filePath);
+            if (!file.exists()) {
+                System.err.println("文件不存在: " + filePath);
+                return null;
+            }
+
+            // 使用FileInputStream读取文件
+            try (FileInputStream fis = new FileInputStream(file)) {
+                Requirement requirement = deserializeRequirementFromRdfXml(fis);
+
+                if (requirement != null) {
+                    System.out.println("成功从文件读取Requirement对象");
+                } else {
+                    System.err.println("Requirement反序列化返回null对象");
+                }
+
+                return requirement;
+            }
+
+        } catch (Exception e) {
+            System.err.println("读取Requirement文件失败: " + e.getMessage());
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    /**
+     * 从RDF/XML输入流反序列化为TestCase对象
+     */
+    public static TestCase deserializeTestCaseFromRdfXml(InputStream inputStream) throws IOException {
+        try {
+            // 创建OslcRdfXmlProvider实例
+            OslcRdfXmlProvider provider = new OslcRdfXmlProvider();
+
+            // 使用provider的readFrom方法进行反序列化
+            @SuppressWarnings("unchecked")
+            TestCase testCase = (TestCase) provider.readFrom(
+                    (Class<Object>) (Class<?>) TestCase.class,          // 目标类型
+                    TestCase.class,                                     // 泛型类型
+                    null,                                               // 注解
+                    jakarta.ws.rs.core.MediaType.APPLICATION_XML_TYPE, // 媒体类型
+                    null,                                               // HTTP头
+                    inputStream                                         // 输入流
+            );
+
+            return testCase;
+
+        } catch (Exception e) {
+            System.err.println("TestCase RDF反序列化失败: " + e.getMessage());
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    /**
+     * 从RDF文件读取并反序列化为TestCase对象
+     */
+    public static TestCase readTestCaseFromFile(String filePath) {
+        try {
+            System.out.println("正在从文件读取TestCase: " + filePath);
+
+            // 检查文件是否存在
+            File file = new File(filePath);
+            if (!file.exists()) {
+                System.err.println("文件不存在: " + filePath);
+                return null;
+            }
+
+            // 使用FileInputStream读取文件
+            try (FileInputStream fis = new FileInputStream(file)) {
+                TestCase testCase = deserializeTestCaseFromRdfXml(fis);
+
+                if (testCase != null) {
+                    System.out.println("成功从文件读取TestCase对象");
+                } else {
+                    System.err.println("TestCase反序列化返回null对象");
+                }
+
+                return testCase;
+            }
+
+        } catch (Exception e) {
+            System.err.println("读取TestCase文件失败: " + e.getMessage());
             e.printStackTrace();
             return null;
         }

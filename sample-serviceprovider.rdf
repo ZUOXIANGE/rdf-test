@@ -5,65 +5,53 @@
     xmlns:oslc="http://open-services.net/ns/core#"
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
   <oslc:ServiceProvider rdf:about="http://example.com/serviceprovider">
-    <oslc:details rdf:resource="http://example.com/serviceprovider/details"/>
-    <dcterms:publisher>
-      <oslc:Publisher>
-        <oslc:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lyo示例</oslc:label>
-        <oslc:icon rdf:resource="http://example.com/icons/favicon.ico"/>
-        <dcterms:identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">urn:eclipse:lyo:example:publisher:2024</dcterms:identifier>
-        <dcterms:title rdf:parseType="Literal">Eclipse Lyo 示例公司</dcterms:title>
-      </oslc:Publisher>
-    </dcterms:publisher>
-    <dcterms:identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">urn:eclipse:lyo:example:serviceprovider:2024</dcterms:identifier>
-    <dcterms:description rdf:parseType="Literal">这是一个功能完整的OSLC服务提供者示例，展示了各种OSLC能力</dcterms:description>
-    <dcterms:title rdf:parseType="Literal">Eclipse Lyo 示例服务提供者</dcterms:title>
     <oslc:service>
       <oslc:Service>
         <oslc:queryCapability>
           <oslc:QueryCapability>
-            <oslc:resourceType rdf:resource="http://open-services.net/ns/qm#TestResult"/>
-            <oslc:queryBase rdf:resource="http://example.com/testResults/query"/>
+            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
             <oslc:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">查询测试执行记录</oslc:label>
             <dcterms:title rdf:parseType="Literal">测试执行记录查询能力</dcterms:title>
-            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
+            <oslc:resourceType rdf:resource="http://open-services.net/ns/qm#TestResult"/>
+            <oslc:queryBase rdf:resource="http://example.com/testResults/query"/>
           </oslc:QueryCapability>
         </oslc:queryCapability>
         <oslc:queryCapability>
           <oslc:QueryCapability>
-            <oslc:resourceType rdf:resource="http://open-services.net/ns/qm#TestCase"/>
-            <oslc:queryBase rdf:resource="http://example.com/testCases/query"/>
+            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
             <oslc:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">查询测试用例</oslc:label>
             <dcterms:title rdf:parseType="Literal">测试用例查询能力</dcterms:title>
-            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
+            <oslc:resourceType rdf:resource="http://open-services.net/ns/qm#TestCase"/>
+            <oslc:queryBase rdf:resource="http://example.com/testCases/query"/>
           </oslc:QueryCapability>
         </oslc:queryCapability>
         <oslc:queryCapability>
           <oslc:QueryCapability>
-            <oslc:resourceType rdf:resource="http://open-services.net/ns/qm#TestPlan"/>
-            <oslc:queryBase rdf:resource="http://example.com/testPlans/query"/>
+            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
             <oslc:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">查询测试计划</oslc:label>
             <dcterms:title rdf:parseType="Literal">测试计划查询能力</dcterms:title>
-            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
+            <oslc:resourceType rdf:resource="http://open-services.net/ns/qm#TestPlan"/>
+            <oslc:queryBase rdf:resource="http://example.com/testPlans/query"/>
           </oslc:QueryCapability>
         </oslc:queryCapability>
         <oslc:creationFactory>
           <oslc:CreationFactory>
-            <oslc:resourceType rdf:resource="http://open-services.net/ns/qm#TestResult"/>
+            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
             <oslc:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">创建测试执行记录</oslc:label>
             <dcterms:title rdf:parseType="Literal">测试执行记录创建工厂</dcterms:title>
+            <oslc:resourceType rdf:resource="http://open-services.net/ns/qm#TestResult"/>
             <oslc:resourceShape rdf:resource="http://example.com/shapes/testresult"/>
             <oslc:creation rdf:resource="http://example.com/testResults/create"/>
-            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
           </oslc:CreationFactory>
         </oslc:creationFactory>
         <oslc:creationFactory>
           <oslc:CreationFactory>
-            <oslc:resourceType rdf:resource="http://open-services.net/ns/qm#TestCase"/>
+            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
             <oslc:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">创建测试用例</oslc:label>
             <dcterms:title rdf:parseType="Literal">测试用例创建工厂</dcterms:title>
+            <oslc:resourceType rdf:resource="http://open-services.net/ns/qm#TestCase"/>
             <oslc:resourceShape rdf:resource="http://example.com/shapes/testcase"/>
             <oslc:creation rdf:resource="http://example.com/testCases/create"/>
-            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
           </oslc:CreationFactory>
         </oslc:creationFactory>
         <oslc:domain rdf:resource="http://open-services.net/ns/qm#"/>
@@ -71,35 +59,35 @@
     </oslc:service>
     <oslc:service>
       <oslc:Service>
-        <oslc:selectionDialog>
-          <oslc:Dialog>
-            <oslc:resourceType rdf:resource="http://open-services.net/ns/cm#ChangeRequest"/>
-            <oslc:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">选择变更请求</oslc:label>
-            <dcterms:title rdf:parseType="Literal">变更请求选择对话框</dcterms:title>
-            <oslc:hintHeight rdf:datatype="http://www.w3.org/2001/XMLSchema#string">500px</oslc:hintHeight>
-            <oslc:hintWidth rdf:datatype="http://www.w3.org/2001/XMLSchema#string">700px</oslc:hintWidth>
-            <oslc:dialog rdf:resource="http://example.com/changeRequests/selector"/>
-            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
-          </oslc:Dialog>
-        </oslc:selectionDialog>
         <oslc:queryCapability>
           <oslc:QueryCapability>
-            <oslc:resourceType rdf:resource="http://open-services.net/ns/cm#ChangeRequest"/>
-            <oslc:resourceShape rdf:resource="http://example.com/shapes/changerequest"/>
-            <oslc:queryBase rdf:resource="http://example.com/changeRequests/query"/>
+            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
             <oslc:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">查询变更请求</oslc:label>
             <dcterms:title rdf:parseType="Literal">变更请求查询能力</dcterms:title>
-            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
+            <oslc:resourceType rdf:resource="http://open-services.net/ns/cm#ChangeRequest"/>
+            <oslc:queryBase rdf:resource="http://example.com/changeRequests/query"/>
+            <oslc:resourceShape rdf:resource="http://example.com/shapes/changerequest"/>
           </oslc:QueryCapability>
         </oslc:queryCapability>
+        <oslc:selectionDialog>
+          <oslc:Dialog>
+            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
+            <oslc:dialog rdf:resource="http://example.com/changeRequests/selector"/>
+            <oslc:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">选择变更请求</oslc:label>
+            <dcterms:title rdf:parseType="Literal">变更请求选择对话框</dcterms:title>
+            <oslc:resourceType rdf:resource="http://open-services.net/ns/cm#ChangeRequest"/>
+            <oslc:hintWidth rdf:datatype="http://www.w3.org/2001/XMLSchema#string">700px</oslc:hintWidth>
+            <oslc:hintHeight rdf:datatype="http://www.w3.org/2001/XMLSchema#string">500px</oslc:hintHeight>
+          </oslc:Dialog>
+        </oslc:selectionDialog>
         <oslc:creationFactory>
           <oslc:CreationFactory>
-            <oslc:resourceType rdf:resource="http://open-services.net/ns/cm#ChangeRequest"/>
+            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
             <oslc:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">创建变更请求</oslc:label>
             <dcterms:title rdf:parseType="Literal">变更请求创建工厂</dcterms:title>
+            <oslc:resourceType rdf:resource="http://open-services.net/ns/cm#ChangeRequest"/>
             <oslc:resourceShape rdf:resource="http://example.com/shapes/changerequest"/>
             <oslc:creation rdf:resource="http://example.com/changeRequests/create"/>
-            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
           </oslc:CreationFactory>
         </oslc:creationFactory>
         <oslc:domain rdf:resource="http://open-services.net/ns/cm#"/>
@@ -107,50 +95,62 @@
     </oslc:service>
     <oslc:service>
       <oslc:Service>
-        <oslc:creationDialog>
-          <oslc:Dialog>
-            <oslc:resourceType rdf:resource="http://open-services.net/ns/rm#Requirement"/>
-            <oslc:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">创建需求</oslc:label>
-            <dcterms:title rdf:parseType="Literal">需求创建对话框</dcterms:title>
-            <oslc:hintHeight rdf:datatype="http://www.w3.org/2001/XMLSchema#string">600px</oslc:hintHeight>
-            <oslc:hintWidth rdf:datatype="http://www.w3.org/2001/XMLSchema#string">800px</oslc:hintWidth>
-            <oslc:dialog rdf:resource="http://example.com/requirements/creator"/>
-            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
-          </oslc:Dialog>
-        </oslc:creationDialog>
-        <oslc:selectionDialog>
-          <oslc:Dialog>
-            <oslc:resourceType rdf:resource="http://open-services.net/ns/rm#Requirement"/>
-            <oslc:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">选择需求</oslc:label>
-            <dcterms:title rdf:parseType="Literal">需求选择对话框</dcterms:title>
-            <oslc:hintHeight rdf:datatype="http://www.w3.org/2001/XMLSchema#string">400px</oslc:hintHeight>
-            <oslc:hintWidth rdf:datatype="http://www.w3.org/2001/XMLSchema#string">600px</oslc:hintWidth>
-            <oslc:dialog rdf:resource="http://example.com/requirements/selector"/>
-            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
-          </oslc:Dialog>
-        </oslc:selectionDialog>
         <oslc:queryCapability>
           <oslc:QueryCapability>
-            <oslc:resourceType rdf:resource="http://open-services.net/ns/rm#Requirement"/>
-            <oslc:resourceShape rdf:resource="http://example.com/shapes/requirement"/>
-            <oslc:queryBase rdf:resource="http://example.com/requirements/query"/>
+            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
             <oslc:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">查询需求</oslc:label>
             <dcterms:title rdf:parseType="Literal">需求查询能力</dcterms:title>
-            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
+            <oslc:resourceType rdf:resource="http://open-services.net/ns/rm#Requirement"/>
+            <oslc:queryBase rdf:resource="http://example.com/requirements/query"/>
+            <oslc:resourceShape rdf:resource="http://example.com/shapes/requirement"/>
           </oslc:QueryCapability>
         </oslc:queryCapability>
+        <oslc:selectionDialog>
+          <oslc:Dialog>
+            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
+            <oslc:dialog rdf:resource="http://example.com/requirements/selector"/>
+            <oslc:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">选择需求</oslc:label>
+            <dcterms:title rdf:parseType="Literal">需求选择对话框</dcterms:title>
+            <oslc:resourceType rdf:resource="http://open-services.net/ns/rm#Requirement"/>
+            <oslc:hintWidth rdf:datatype="http://www.w3.org/2001/XMLSchema#string">600px</oslc:hintWidth>
+            <oslc:hintHeight rdf:datatype="http://www.w3.org/2001/XMLSchema#string">400px</oslc:hintHeight>
+          </oslc:Dialog>
+        </oslc:selectionDialog>
         <oslc:creationFactory>
           <oslc:CreationFactory>
-            <oslc:resourceType rdf:resource="http://open-services.net/ns/rm#Requirement"/>
+            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
             <oslc:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">创建需求</oslc:label>
             <dcterms:title rdf:parseType="Literal">需求创建工厂</dcterms:title>
+            <oslc:resourceType rdf:resource="http://open-services.net/ns/rm#Requirement"/>
             <oslc:resourceShape rdf:resource="http://example.com/shapes/requirement"/>
             <oslc:creation rdf:resource="http://example.com/requirements/create"/>
-            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
           </oslc:CreationFactory>
         </oslc:creationFactory>
         <oslc:domain rdf:resource="http://open-services.net/ns/rm#"/>
+        <oslc:creationDialog>
+          <oslc:Dialog>
+            <oslc:usage rdf:resource="http://open-services.net/ns/core#default"/>
+            <oslc:dialog rdf:resource="http://example.com/requirements/creator"/>
+            <oslc:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">创建需求</oslc:label>
+            <dcterms:title rdf:parseType="Literal">需求创建对话框</dcterms:title>
+            <oslc:resourceType rdf:resource="http://open-services.net/ns/rm#Requirement"/>
+            <oslc:hintWidth rdf:datatype="http://www.w3.org/2001/XMLSchema#string">800px</oslc:hintWidth>
+            <oslc:hintHeight rdf:datatype="http://www.w3.org/2001/XMLSchema#string">600px</oslc:hintHeight>
+          </oslc:Dialog>
+        </oslc:creationDialog>
       </oslc:Service>
     </oslc:service>
+    <oslc:details rdf:resource="http://example.com/serviceprovider/details"/>
+    <dcterms:title rdf:parseType="Literal">Eclipse Lyo 示例服务提供者</dcterms:title>
+    <dcterms:identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">urn:eclipse:lyo:example:serviceprovider:2024</dcterms:identifier>
+    <dcterms:publisher>
+      <oslc:Publisher>
+        <oslc:icon rdf:resource="http://example.com/icons/favicon.ico"/>
+        <oslc:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lyo示例</oslc:label>
+        <dcterms:title rdf:parseType="Literal">Eclipse Lyo 示例公司</dcterms:title>
+        <dcterms:identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">urn:eclipse:lyo:example:publisher:2024</dcterms:identifier>
+      </oslc:Publisher>
+    </dcterms:publisher>
+    <dcterms:description rdf:parseType="Literal">这是一个功能完整的OSLC服务提供者示例，展示了各种OSLC能力</dcterms:description>
   </oslc:ServiceProvider>
 </rdf:RDF>

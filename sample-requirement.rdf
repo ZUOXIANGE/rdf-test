@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:dcterms="http://purl.org/dc/terms/"
+    xmlns:oslc="http://open-services.net/ns/core#"
+    xmlns:oslc_rm="http://open-services.net/ns/rm#">
+    
+    <oslc_rm:Requirement rdf:about="http://example.com/requirements/REQ-001">
+        <dcterms:title>用户登录功能需求</dcterms:title>
+        <dcterms:description>系统应该提供用户登录功能，支持用户名和密码验证</dcterms:description>
+        <dcterms:identifier>REQ-001</dcterms:identifier>
+        <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-01-15T10:30:00Z</dcterms:created>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-01-20T14:45:00Z</dcterms:modified>
+        <dcterms:creator rdf:resource="http://example.com/users/alice"/>
+        <dcterms:contributor rdf:resource="http://example.com/users/bob"/>
+        <dcterms:contributor rdf:resource="http://example.com/users/charlie"/>
+    </oslc_rm:Requirement>
+    
+</rdf:RDF>
