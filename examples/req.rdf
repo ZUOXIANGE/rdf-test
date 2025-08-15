@@ -1,33 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<rdf:RDF
-    xmlns:siemens_cm="http://www.plm.automation.siemens.com/ldf/cm#"
-    xmlns:dcterms="http://purl.org/dc/terms/"
-    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-    xmlns:oslc="http://open-services.net/ns/core#"
-    xmlns:j.0="http://polarion.plm.automation.siemens.com/oslc#"
-    xmlns:siemens_esm="http://www.plm.automation.siemens.com/ldf/esm#"
-    xmlns:oslc_cm="http://open-services.net/ns/cm#"
-    xmlns:oslc_rm="http://open-services.net/ns/rm#"
-    xmlns:ldf="http://www.plm.automation.siemens.com/ldf#"
-    xmlns:ns0="http://open-services.net/ns/rm#" >
-    <ns0:Requirement rdf:about="https://192.168.10.214/polarion/oslc/services/projects/TestABC/workitems/TABC-514">
-        <dcterms:title>Requirement</dcterms:title>
-        <oslc_cm:closed>false</oslc_cm:closed>
-        <j.0:severity>Should Have</j.0:severity>
-        <oslc_cm:status>Accepted</oslc_cm:status>
-        <dcterms:identifier>TABC-514</dcterms:identifier>
-        <oslc:shortTitle>TABC-514</oslc:shortTitle>
-        <oslc_cm:reviewed>false</oslc_cm:reviewed>
-        <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-08-11T07:00:59.134Z</dcterms:created>
-        <oslc_cm:approved>false</oslc_cm:approved>
-        <oslc:serviceProvider rdf:resource="https://192.168.10.214/polarion/oslc/services/projects/TestABC"/>
-        <j.0:priority>Medium</j.0:priority>
-        <dcterms:type>Work Package</dcterms:type>
-        <oslc_cm:inprogress>false</oslc_cm:inprogress>
-        <oslc_cm:verified>false</oslc_cm:verified>
-        <oslc_cm:fixed>false</oslc_cm:fixed>
-        <j.0:status>Accepted</j.0:status>
-        <dcterms:description>package</dcterms:description>
-        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-08-11T07:00:59.243Z</dcterms:modified>
-    </ns0:Requirement>
-  </rdf:RDF>
+<rdf:RDF xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc="http://open-services.net/ns/core#" xmlns:ns0="http://open-services.net/ns/sysmlv2#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+    <ns0:SysmlPackage rdf:about="https://124.70.57.21:7223/sezeus/oslc/services/projects/3a1bb884-0301-dd21-4e43-69413fa9df89/workitems/3a1bb88a-7b65-6516-7fb3-843933a30e98">
+        <oslc:serviceProvider rdf:resource="https://124.70.57.21:7223/sezeus/oslc/services/projects/serviceProvider" />
+        <ns0:nestedPackage rdf:resource="https://124.70.57.21:7223/sezeus/oslc/services/projects/3a1bb884-0301-dd21-4e43-69413fa9df89/package/3a1bb88a-ecfd-259b-e9ba-aa1eb826a562" />
+        <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-08-14T02:16:51.369879Z</dcterms:created>
+        <dcterms:identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3a1bb88a-7b65-6516-7fb3-843933a30e98</dcterms:identifier>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-08-14T02:17:06.848223Z</dcterms:modified>
+        <dcterms:title rdf:parseType="Literal">第一层包1</dcterms:title>
+        <rdf:type rdf:resource="http://open-services.net/ns/sysmlv2#Package" />
+    </ns0:SysmlPackage>
+</rdf:RDF>

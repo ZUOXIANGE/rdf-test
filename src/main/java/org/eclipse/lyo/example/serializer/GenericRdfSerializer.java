@@ -8,7 +8,16 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
 
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Statement;
+import org.apache.jena.rdf.model.StmtIterator;
 import org.eclipse.lyo.oslc4j.provider.jena.OslcRdfXmlProvider;
 
 /**
@@ -181,5 +190,118 @@ public class GenericRdfSerializer {
         
         System.err.println("无法识别RDF文件类型或读取失败");
         return null;
+    }
+
+    /**
+     * 从RDF/XML输入流反序列化为Map<String, Object>
+     * 将RDF三元组转换为键值对映射
+     * 
+     * @param inputStream RDF/XML输入流
+     * @return 包含RDF数据的Map，失败时返回null
+     */
+    public static Map<String, Object> deserializeToMap(InputStream inputStream) {
+        try {
+            // 创建Jena模型
+            Model model = ModelFactory.createDefaultModel();
+            model.read(inputStream, null, "RDF/XML");
+            
+            Map<String, Object> resultMap = new HashMap<>();
+            
+            // 遍历所有语句
+            StmtIterator iter = model.listStatements();
+            while (iter.hasNext()) {
+                Statement stmt = iter.nextStatement();
+                Resource subject = stmt.getSubject();
+                Property predicate = stmt.getPredicate();
+                RDFNode object = stmt.getObject();
+                
+                // 使用主语URI作为主键
+                String subjectKey = subject.isAnon() ? "_:" + subject.getId() : subject.getURI();
+                
+                // 获取或创建主语对应的Map
+                @SuppressWarnings("unchecked")
+                Map<String, Object> subjectMap = (Map<String, Object>) resultMap.get(subjectKey);
+                if (subjectMap == null) {
+                    subjectMap = new HashMap<>();
+                    resultMap.put(subjectKey, subjectMap);
+                }
+                
+                // 添加属性值
+                String predicateKey = predicate.getURI();
+                Object value;
+                
+                if (object.isLiteral()) {
+                    // 字面量值
+                    value = object.asLiteral().getValue();
+                } else if (object.isResource()) {
+                    // 资源引用
+                    Resource objResource = object.asResource();
+                    value = objResource.isAnon() ? "_:" + objResource.getId() : objResource.getURI();
+                } else {
+                    value = object.toString();
+                }
+                
+                subjectMap.put(predicateKey, value);
+            }
+            
+            return resultMap;
+            
+        } catch (Exception e) {
+            System.err.println("RDF反序列化为Map失败: " + e.getMessage());
+            e.printStackTrace();
+            return null;
+        }
+    }
+    
+    /**
+     * 从RDF/XML字符串反序列化为Map<String, Object>
+     * 
+     * @param rdfXmlContent RDF/XML字符串内容
+     * @return 包含RDF数据的Map，失败时返回null
+     */
+    public static Map<String, Object> deserializeToMap(String rdfXmlContent) {
+        try (InputStream inputStream = new ByteArrayInputStream(rdfXmlContent.getBytes(StandardCharsets.UTF_8))) {
+            return deserializeToMap(inputStream);
+        } catch (IOException e) {
+            System.err.println("创建输入流失败: " + e.getMessage());
+            return null;
+        }
+    }
+    
+    /**
+     * 从RDF文件读取并反序列化为Map<String, Object>
+     * 
+     * @param filePath RDF文件路径
+     * @return 包含RDF数据的Map，失败时返回null
+     */
+    public static Map<String, Object> readFromFileAsMap(String filePath) {
+        try {
+            System.out.println("正在从文件读取RDF数据为Map: " + filePath);
+
+            // 检查文件是否存在
+            File file = new File(filePath);
+            if (!file.exists()) {
+                System.err.println("文件不存在: " + filePath);
+                return null;
+            }
+
+            // 使用FileInputStream读取文件
+            try (FileInputStream fis = new FileInputStream(file)) {
+                Map<String, Object> result = deserializeToMap(fis);
+
+                if (result != null && !result.isEmpty()) {
+                    System.out.println("成功从文件读取RDF数据为Map，包含 " + result.size() + " 个主语");
+                } else {
+                    System.err.println("RDF反序列化为Map返回空结果");
+                }
+
+                return result;
+            }
+
+        } catch (Exception e) {
+            System.err.println("读取RDF文件为Map失败: " + e.getMessage());
+            e.printStackTrace();
+            return null;
+        }
     }
 }

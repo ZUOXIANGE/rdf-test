@@ -9,10 +9,11 @@ echo 1. Simple Serializer Demo
 echo 2. Generic RDF Demo (Recommended)
 echo 3. Multi-Type File Reader Demo
 echo 4. RDF File Reader Demo
-echo 5. Compile Project Only
-echo 6. Exit
+echo 5. Map Deserialization Demo (NEW)
+echo 6. Compile Project Only
+echo 7. Exit
 echo.
-set /p choice="Enter your choice (1-6): "
+set /p choice="Enter your choice (1-7): "
 
 if "%choice%"=="1" (
     echo Running Simple Serializer Demo...
@@ -27,10 +28,13 @@ if "%choice%"=="1" (
     echo Running RDF File Reader Demo...
     call scripts\run-reader-demo.bat
 ) else if "%choice%"=="5" (
+    echo Running Map Deserialization Demo...
+    call scripts\run-map-demo.bat
+) else if "%choice%"=="6" (
     echo Compiling project...
     mvn clean compile dependency:copy-dependencies
     pause
-) else if "%choice%"=="6" (
+) else if "%choice%"=="7" (
     echo Goodbye!
     exit /b 0
 ) else (

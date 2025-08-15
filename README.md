@@ -49,6 +49,9 @@ rdf-test/
 # 多类型文件读取演示
 .\scripts\run-multi-type-demo.bat
 
+# Map反序列化演示（新功能）
+.\scripts\run-map-demo.bat
+
 # 传统序列化演示
 .\scripts\run-simple-serializer.bat
 ```
@@ -77,6 +80,10 @@ java -cp "target/classes;target/dependency/*" org.eclipse.lyo.example.demo.RdfFi
 ```java
 // 泛型序列化
 String rdfXml = GenericRdfSerializer.serializeToRdfXml(object, ObjectClass.class);
+
+// 反序列化为Map<String, Object>
+Map<String, Object> mapResult = GenericRdfSerializer.deserializeToMap(rdfXmlContent);
+Map<String, Object> mapFromFile = GenericRdfSerializer.readFromFileAsMap("file.rdf");
 
 // 泛型反序列化
 ServiceProvider sp = GenericRdfSerializer.readFromFile("file.rdf", ServiceProvider.class);
